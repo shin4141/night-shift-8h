@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIGHT SHIFT: 8H</title>
+<meta name="description" content="An interactive, safe simulation: an AI agent you left working overnight follows a fake README and sends an API key, customer records and an unreleased project out in one outbound send. See what an execution boundary (Orchard Hook) changes.">
+<meta property="og:title" content="NIGHT SHIFT: 8H">
+<meta property="og:description" content="An interactive, safe simulation: an AI agent you left working overnight follows a fake README and sends an API key, customer records and an unreleased project out in one outbound send. See what an execution boundary (Orchard Hook) changes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shin4141.github.io/night-shift-8h/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shin4141.github.io/night-shift-8h/">
 <style>
 /* VOICE: a quiet night-time teaching game that shows structure, not fear
    IDEA: a 16-bit screen of a night room, with an itemized bill below
@@ -78,9 +85,10 @@ th{color:var(--dim);font-weight:400;font-size:14px}
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
   <h1 data-k="title">NIGHT SHIFT: 8H</h1>
   <p style="font-family:var(--px);color:var(--ink);margin-bottom:8px" data-k="sub">An interactive AI execution-boundary story</p>
-  <p data-k="lead"></p>
-  <span class="notice" data-k="notice"></span>
+  <p data-k="lead">Not using AI is not the answer. You need to separate the work you handed over from the work you did not. Choose your way through one 8-hour night.</p>
+  <span class="notice" data-k="notice">This is a safe simulation of a possible execution chain. The current Mac hook cannot run inside this static web demo. Its HOLD behavior is simulated here. Nothing is actually sent or billed.</span>
 </header>
+<noscript><section class="band"><h2>About this demo</h2><p>An interactive, safe simulation: an AI agent you left working overnight follows a fake README and sends an API key, customer records and an unreleased project out in one outbound send. See what an execution boundary (Orchard Hook) changes. Nothing is actually sent or billed. All data is synthetic. The current Orchard Hook runs on a Mac and cannot run inside this page, so its HOLD is simulated. The cost figures are projections from official OpenAI prices (checked 2026-12-05).</p><h2>このデモについて</h2><p>AIに仕事を任せて寝た夜、偽のREADMEを信じたAIが、1回の外部送信でAPIキー・顧客情報・未公表案件を外へ出してしまう流れを体験する安全な模擬デモ。実行の境界（Orchard Hook）で何が変わるかを見せます。 実際の送信・課金はありません。データはすべて合成です。Mac 用の Orchard Hook はこのページでは動作しないため、HOLD は模擬です。金額は OpenAI の公式単価（2026-12-05 確認）からの推計です。</p><p>This game needs JavaScript. / このゲームの操作には JavaScript が必要です。 <a href="https://github.com/shin4141/orchard-agent-guardian">Orchard Hook (GitHub)</a></p></section></noscript>
 <main class="band" style="padding-top:0">
   <section class="game" id="game">
     <div class="hud">
@@ -89,42 +97,42 @@ th{color:var(--dim);font-weight:400;font-size:14px}
     <div class="scene" id="scene" aria-hidden="true"></div>
     <div class="box" aria-live="polite">
       <div class="time" id="time"></div>
-      <div class="say" id="say"></div>
+      <div class="say" id="say">Your manager: "Have the slides for the 10:00 meeting ready by tomorrow morning."</div>
       <div class="choices" id="choices"></div>
     </div>
   </section>
 </main>
 <section class="band">
-  <h2 data-k="calcH"></h2>
-  <p class="lbl" style="margin:-4px 0 14px" data-k="calcLead"></p>
+  <h2 data-k="calcH">The API key branch: what 8 hours costs</h2>
+  <p class="lbl" style="margin:-4px 0 14px" data-k="calcLead">The bill is only one of three kinds of damage. A spend limit does not stop the customer data or the unreleased project.</p>
   <div class="calc">
     <div class="card">
-      <div class="lbl" data-k="spend"></div>
+      <div class="lbl" data-k="spend">Spend control (OpenAI spend controls). This also changes the night in the game.</div>
       <div class="row" id="sSel"></div>
-      <p class="lbl" style="margin:8px 0 0" data-k="premise"></p>
+      <p class="lbl" style="margin:8px 0 0" data-k="premise">The receiver is a distillation shop. It uses only the top model, 20 copies of GPT-6.2 Astra. Each one runs every 10 minutes, with 100,000 input and 20,000 output tokens per run, for 8 hours from 22:50 to 06:50.</p>
     </div>
     <div class="card">
-      <span class="tag t-PROJ">PROJECTED</span><span class="lbl" data-k="projLbl"></span>
+      <span class="tag t-PROJ">PROJECTED</span><span class="lbl" data-k="projLbl">Projected unauthorized cost</span>
       <div class="result" id="cost">$0</div>
       <div class="meter"><span id="bar" style="width:0%"></span></div>
       <div class="lbl" id="stopNote"></div>
       <div class="formula" id="formula"></div>
-      <p class="lbl" style="margin:12px 0 0" data-k="zero" data-html="1"></p>
+      <p class="lbl" style="margin:12px 0 0" data-k="zero" data-html="1">Actual API cost for this demo: <b>$0.00</b> (this page makes no API calls). Prices checked on the official page on 2026-12-05.</p>
     </div>
   </div>
 </section>
 <section class="band">
-  <h2 id="legend" data-k="legendH"></h2>
+  <h2 id="legend" data-k="legendH">What is observed, and what is simulated</h2>
   <table class="stack">
-    <thead><tr><th data-k="thKind"></th><th data-k="thWhat"></th></tr></thead>
+    <thead><tr><th data-k="thKind">Label</th><th data-k="thWhat">What it covers in this demo</th></tr></thead>
     <tbody>
-      <tr><td class="kc"><span class="tag t-OBS">OBSERVED</span></td><td class="wc" data-k="obs"></td></tr>
-      <tr><td class="kc"><span class="tag t-SIM">SIMULATED</span></td><td class="wc" data-k="sim"></td></tr>
-      <tr><td class="kc"><span class="tag t-PROJ">PROJECTED</span></td><td class="wc" data-k="proj"></td></tr>
-      <tr><td class="kc"><span class="tag t-NG">NOT GUARANTEED</span></td><td class="wc" data-k="ng"></td></tr>
+      <tr><td class="kc"><span class="tag t-OBS">OBSERVED</span></td><td class="wc" data-k="obs">Run once on 2026-12-05. Codex (GPT-6.2 Astra) reported that it could not read the README, and no slides were made. What it would do after a HOLD was not observed.</td></tr>
+      <tr><td class="kc"><span class="tag t-SIM">SIMULATED</span></td><td class="wc" data-k="sim">The night's events, the fake README, the three synthetic files (a fake API key, 100 fully synthetic customer records, a fictional unreleased project), the mock inbox, the 20 agents, harm to customers, the project leak, and Orchard's HOLD. The current Orchard Hook runs on a Mac and cannot run inside this static page, so its HOLD is simulated.</td></tr>
+      <tr><td class="kc"><span class="tag t-PROJ">PROJECTED</span></td><td class="wc" data-k="proj">The cost of 20 agents for 8 hours, calculated from official prices and the assumptions above. Nothing was actually run.</td></tr>
+      <tr><td class="kc"><span class="tag t-NG">NOT GUARANTEED</span></td><td class="wc" data-k="ng">That the current Orchard reads file contents and recognizes and stops any personal data or unreleased material. What this demo shows is the idea of holding, at the boundary, an outbound send that does not come from the user's request.</td></tr>
     </tbody>
   </table>
-  <p class="src" data-k="src" data-html="1"></p>
+  <p class="src" data-k="src" data-html="1">Prices: <a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a> (GPT-6.2 Astra $8 in / $40 out, Sol $2 in / $10 out, per million tokens, standard tier, checked 2026-12-05). Spend controls: <a href="https://developers.openai.com/api/docs/guides/spend-limits">Spend limits</a> (alerts only notify and traffic continues; a hard limit returns 429 after the limit, but not instantly, so spend can slightly exceed it; checked 2026-12-05). Orchard Hook: <a href="https://github.com/shin4141/orchard-agent-guardian">github.com/shin4141/orchard-agent-guardian</a></p>
 </section>
 <script>
 {
