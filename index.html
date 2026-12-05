@@ -141,7 +141,7 @@ const clock=n=>{const m=(22*60+50+n*10)%(24*60);return String(Math.floor(m/60)).
 const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const mix=(a,b,p)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-p)+parseInt(b.substr(i+1,2),16)*p).toString(16).padStart(2,"0")).join("");
 function art(mode,p,ag){
-  if(p==null)p=mode==="morning"?1:0;
+  if(p==null)p=mode==="morning"||mode==="result"?1:0;
   if(ag==null)ag=mode==="attack"||mode==="result"?AG:0;
   const red=mode==="attack"||mode==="result"||mode==="send",guard=mode==="guard";
   const sky=mix("#050a1f","#9cc8ff",p),room=mix("#0b1230","#3d5bb8",p),floor=mix("#151f52","#2c3f86",p);
@@ -184,7 +184,7 @@ function renderCalc(){
   $("stopNote").textContent=st.s==="hard"?T("stopHard",{t:clock(stopTick)}):T("stopAlert");
   $("formula").textContent=T("formula",{ag:AG,calls:(AG*TICKS).toLocaleString(),per:PER.toFixed(2),tick:TICK.toFixed(2),total:fmt(TOTAL)});
 }
-$("sSel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.s=b.dataset.v;renderStatic();refreshStory()});
+$("sSel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.s=b.dataset.v;renderStatic();refreshStory();const f=$("sSel").querySelector(`[data-v="${st.s}"]`);if(f)f.focus({preventScroll:true})});
 
 const S={
  start:{t:"22:30",art:"night",ch:[["c.yes","yes"],["c.no","no"]]},
@@ -226,7 +226,7 @@ function frame(){
   const ev=EVENTS.filter(([k])=>n>=k).map(([,s])=>T(s)).join("\n");
   $("say").innerHTML=`<span class="tag t-PROJ">PROJECTED</span><span class="tag t-SIM">SIMULATED</span>${esc(ev)}${dead?`\n<span class="stopped">${esc(T("stopped",{t:clock(stopTick)}))}</span>`:""}\n<span class="runcost">${fmt(cost)}</span><div class="prog"><span style="width:${(p*100).toFixed(1)}%"></span></div>`;
 }
-function endNight(){clearInterval(st.timer);st.timer=0;st.n=TICKS;frame();buttons([["c.morning","n6"]])}
+function endNight(){const had=$("choices").contains(document.activeElement);clearInterval(st.timer);st.timer=0;st.n=TICKS;frame();buttons([["c.morning","n6"]]);if(had){const f=$("choices").querySelector("button");if(f)f.focus({preventScroll:true})}}
 function runNight(){
   st.run=true;st.n=0;
   buttons([["c.skip","skip"]]);
